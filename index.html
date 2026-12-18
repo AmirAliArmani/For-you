@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>index</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --bg-base: #060913;
+      --surface: rgba(15, 23, 42, 0.74);
+      --border: rgba(255, 255, 255, 0.12);
+      --orb-1: rgba(34, 211, 238, 0.42);
+      --orb-2: rgba(236, 72, 153, 0.38);
+      --orb-3: rgba(99, 102, 241, 0.32);
+      --btn-grad: linear-gradient(135deg, #22d3ee 0%, #818cf8 50%, #ec4899 100%);
+      --btn-glow: rgba(236, 72, 153, 0.5);
+      --accent: #67e8f9;
+      --accent-soft: rgba(34, 211, 238, 0.14);
+      --hint: #f9a8d4;
+      --shimmer: linear-gradient(110deg, #fde68a 10%, #f9a8d4 40%, #67e8f9 70%, #fde68a 100%);
+    }
+
+    body[data-theme="rose"] {
+      --bg-base: #12060d;
+      --surface: rgba(32, 12, 24, 0.76);
+      --orb-1: rgba(244, 63, 94, 0.42);
+      --orb-2: rgba(251, 146, 60, 0.3);
+      --orb-3: rgba(217, 70, 239, 0.28);
+      --btn-grad: linear-gradient(135deg, #fb7185 0%, #f472b6 50%, #fbbf24 100%);
+      --btn-glow: rgba(244, 63, 94, 0.52);
+      --accent: #fda4af;
+      --accent-soft: rgba(244, 63, 94, 0.16);
+      --hint: #fdba74;
+      --shimmer: linear-gradient(110deg, #fef08a 10%, #fda4af 45%, #fbcfe8 75%, #fef08a 100%);
+    }
+
+    body[data-theme="gold"] {
+      --bg-base: #0b0a06;
+      --surface: rgba(24, 21, 14, 0.78);
+      --orb-1: rgba(245, 158, 11, 0.38);
+      --orb-2: rgba(234, 179, 8, 0.28);
+      --orb-3: rgba(168, 85, 247, 0.22);
+      --btn-grad: linear-gradient(135deg, #fbbf24 0%, #fde047 50%, #f59e0b 100%);
+      --btn-glow: rgba(245, 158, 11, 0.52);
+      --accent: #fcd34d;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+      --hint: #fde68a;
+      --shimmer: linear-gradient(110deg, #ffffff 10%, #fde047 45%, #fb923c 75%, #ffffff 100%);
+    }
+
+    body {
+      font-family: 'Vazirmatn', 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-base);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.4s ease;
+    }
+
+    .bg-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+
+    .glass {
+      background: var(--surface);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border);
+      box-shadow: 0 28px 80px -22px rgba(0, 0, 0, 0.8);
+    }
+
+    .glow-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(115px);
+      pointer-events: none;
+      z-index: 0;
+      transition: background 0.5s ease;
+    }
+
+    .btn-yes {
+      background: var(--btn-grad);
+      background-size: 200% 200%;
+      animation: gradientShift 4s ease infinite;
+      transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.32s ease;
+    }
+
+    .btn-yes:hover {
+      box-shadow: 0 0 34px var(--btn-glow);
+    }
+
+    .btn-no {
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.93) translateY(14px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .pop-in {
+      animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes shakeNo {
+      0%, 100% { margin-inline-start: 0; }
+      25% { margin-inline-start: -8px; }
+      75% { margin-inline-start: 8px; }
+    }
+
+    .shake-no {
+      animation: shakeNo 0.28s ease;
+    }
+
+    #sparkleCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+    }
+
+    .shimmer-text {
+      background: var(--shimmer);
+      background-size: 250% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 3s linear infinite;
+    }
+
+    @keyframes shimmer {
+      to { background-position: 250% center; }
+    }
+
+    .theme-pill-active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: #ffffff;
+    }
+
+    .hint-text {
+      color: var(--hint);
+    }
+  </style>
+</head>
+<body data-theme="galaxy" class="bg-grid relative flex items-center justify-center p-4 sm:p-6">
+  <!-- Ambient Orbs -->
+  <div class="glow-orb w-80 h-80 -top-24 -start-10" style="background: var(--orb-1);"></div>
+  <div class="glow-orb w-96 h-96 -bottom-12 -end-12" style="background: var(--orb-2);"></div>
+  <div class="glow-orb w-72 h-72 top-1/2 start-1/2 -translate-x-1/2 -translate-y-1/2" style="background: var(--orb-3);"></div>
+
+  <!-- Full-screen Glitter / Sparkle Canvas -->
+  <canvas id="sparkleCanvas" class="hidden"></canvas>
+
+  <!-- CREATOR MODE -->
+  <main id="creatorView" class="relative z-10 w-full max-w-xl pop-in">
+    <div class="glass rounded-3xl p-6 sm:p-8 space-y-6">
+      <!-- Header -->
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl p-[1px] shrink-0" style="background: var(--btn-grad);">
+            <div class="w-full h-full rounded-[15px] bg-[#080d1a] flex items-center justify-center">
+              <i data-lucide="sparkles" class="w-5 h-5" style="color: var(--accent);"></i>
+            </div>
+          </div>
+          <div>
+            <h1 class="text-xl sm:text-2xl font-extrabold text-white">سازنده پیام بله یا خیر</h1>
+            <p class="text-xs sm:text-sm text-slate-400">متن رو بنویس، تم رو انتخاب کن و لینک اختصاصی بگیر</p>
+          </div>
+        </div>
+        <button
+          id="openHelpBtn"
+          type="button"
+          class="shrink-0 w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-slate-300 hover:text-white transition-colors cursor-pointer"
+          title="راهنمای انتشار آنلاین"
+          aria-label="راهنمای انتشار آنلاین"
+        >
+          <i data-lucide="help-circle" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Theme Picker -->
+      <div class="space-y-2">
+        <div class="text-xs font-medium text-slate-400">رنگ و حال‌وهوای صفحه:</div>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" class="theme-btn theme-pill-active px-2.5 py-2 rounded-xl border border-white/10 bg-white/5 text-xs font-semibold text-slate-200 transition-all cursor-pointer flex items-center justify-center gap-1.5" data-theme-choice="galaxy">
+            <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-cyan-400 to-pink-500"></span>
+            <span>کهکشانی</span>
+          </button>
+          <button type="button" class="theme-btn px-2.5 py-2 rounded-xl border border-white/10 bg-white/5 text-xs font-semibold text-slate-200 transition-all cursor-pointer flex items-center justify-center gap-1.5" data-theme-choice="rose">
+            <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-rose-400 to-amber-300"></span>
+            <span>رزگلد</span>
+          </button>
+          <button type="button" class="theme-btn px-2.5 py-2 rounded-xl border border-white/10 bg-white/5 text-xs font-semibold text-slate-200 transition-all cursor-pointer flex items-center justify-center gap-1.5" data-theme-choice="gold">
+            <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-r from-amber-400 to-yellow-200"></span>
+            <span>طلایی</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Presets -->
+      <div class="space-y-2">
+        <div class="text-xs font-medium text-slate-400">متن‌های آماده:</div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" class="preset-btn px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-slate-200 transition-colors cursor-pointer" data-text="آخر هفته باهام بیای بیرون قهوه بخوریم؟">☕ قرار قهوه</button>
+          <button type="button" class="preset-btn px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-slate-200 transition-colors" data-text="می‌تونی منو ببخشی و آشتی کنیم؟">🤝 آشتی</button>
+          <button type="button" class="preset-btn px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-slate-200 transition-colors" data-text="امشب فیلم مورد علاقه‌مون رو با هم ببینیم؟">🎬 فیلم امشب</button>
+          <button type="button" class="preset-btn px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-slate-200 transition-colors" data-text="میای بهترین خاطره‌مون رو دوباره بسازیم؟">✨ پیشنهاد ویژه</button>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <form id="builderForm" class="space-y-4">
+        <div>
+          <label for="messageText" class="block text-xs sm:text-sm font-semibold text-slate-200 mb-1.5">
+            متنی که طرف مقابل ببینه:
+          </label>
+          <textarea
+            id="messageText"
+            rows="3"
+            maxlength="400"
+            required
+            class="w-full px-4 py-3 rounded-2xl bg-black/45 border border-white/15 focus:border-cyan-400 focus:outline-none text-sm sm:text-base text-white placeholder-slate-500 resize-none leading-relaxed transition-colors"
+            placeholder="مثلاً: سلام! میای این آخر هفته بریم یه کافه دنج؟"
+          ></textarea>
+          <div class="flex justify-end mt-1">
+            <span id="charCount" class="text-[11px] text-slate-500">0 / 400</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="senderName" class="block text-xs font-medium text-slate-300 mb-1.5">از طرف (اختیاری)</label>
+            <input
+              id="senderName"
+              type="text"
+              maxlength="40"
+              placeholder="مثلاً: علی"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 focus:border-cyan-400 focus:outline-none text-sm text-white placeholder-slate-500"
+            />
+          </div>
+          <div>
+            <label for="celebrateText" class="block text-xs font-medium text-slate-300 mb-1.5">پیام بعد از «بله»</label>
+            <input
+              id="celebrateText"
+              type="text"
+              maxlength="120"
+              value="یوهوو! بهترین انتخاب دنیا ✨"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 focus:border-pink-400 focus:outline-none text-sm text-white"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="yesLabel" class="block text-xs font-medium text-slate-300 mb-1.5">دکمه مثبت</label>
+            <input
+              id="yesLabel"
+              type="text"
+              maxlength="24"
+              value="بله"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 focus:border-cyan-400 focus:outline-none text-sm text-white"
+            />
+          </div>
+          <div>
+            <label for="noLabel" class="block text-xs font-medium text-slate-300 mb-1.5">دکمه منفی</label>
+            <input
+              id="noLabel"
+              type="text"
+              maxlength="24"
+              value="خیر"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/15 focus:border-cyan-400 focus:outline-none text-sm text-white"
+            />
+          </div>
+        </div>
+
+        <!-- Optional Dodge Mode -->
+        <label class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 cursor-pointer select-none">
+          <div class="text-xs sm:text-sm text-slate-200">
+            <span class="font-semibold">فرار بازیگوشانه دکمه خیر</span>
+            <span class="block text-[11px] text-slate-400">علاوه بر کوچیک شدن، کمی هم جابه‌جا بشه</span>
+          </div>
+          <input id="dodgeToggle" type="checkbox" class="w-4 h-4 accent-cyan-400 rounded cursor-pointer" />
+        </label>
+
+        <button
+          type="submit"
+          class="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-2xl btn-yes text-slate-950 font-extrabold text-sm sm:text-base shadow-lg cursor-pointer"
+        >
+          <i data-lucide="link" class="w-4 h-4"></i>
+          <span>ساخت لینک اختصاصی</span>
+        </button>
+      </form>
+
+      <!-- Generated Link Output -->
+      <div id="linkResult" class="hidden pt-4 space-y-3 border-t border-white/10 pop-in">
+        <div class="flex items-center justify-between gap-2 text-xs font-semibold text-emerald-300">
+          <span class="flex items-center gap-1.5">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span>لینک اختصاصی آماده است!</span>
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2 p-2 rounded-2xl bg-black/50 border border-white/15">
+          <input
+            id="generatedUrl"
+            type="text"
+            readonly
+            dir="ltr"
+            class="flex-1 bg-transparent px-2 text-xs font-mono text-cyan-200 focus:outline-none truncate"
+          />
+          <button
+            id="copyLinkBtn"
+            type="button"
+            class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition-colors cursor-pointer"
+          >
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>کپی</span>
+          </button>
+        </div>
+
+        <!-- Direct Share Row -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          <button
+            id="previewAsRecipientBtn"
+            type="button"
+            class="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-white/15 bg-white/10 hover:bg-white/15 text-white font-bold text-xs transition-colors cursor-pointer"
+          >
+            <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+            <span>پیش‌نمایش</span>
+          </button>
+          <a
+            id="whatsappShareBtn"
+            href="https://wa.me/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-emerald-400/30 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-200 font-bold text-xs transition-colors"
+          >
+            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+            <span>واتساپ</span>
+          </a>
+          <a
+            id="telegramShareBtn"
+            href="https://t.me/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl border border-sky-400/30 bg-sky-500/15 hover:bg-sky-500/25 text-sky-200 font-bold text-xs transition-colors"
+          >
+            <i data-lucide="send" class="w-3.5 h-3.5"></i>
+            <span>تلگرام</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- RECIPIENT MODE (Shows ONLY the message + Yes/No buttons) -->
+  <main id="recipientView" class="hidden relative z-10 w-full max-w-2xl pop-in">
+    <div id="questionCard" class="glass rounded-3xl p-8 sm:p-12 text-center space-y-7 relative overflow-hidden">
+      <!-- Optional Sender Badge -->
+      <div id="senderBadgeWrap" class="hidden justify-center">
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full border border-white/15 bg-white/5 text-xs font-medium text-slate-300">
+          <i data-lucide="sparkles" class="w-3 h-3" style="color: var(--accent);"></i>
+          <span id="displaySender"></span>
+        </span>
+      </div>
+
+      <!-- The Message -->
+      <p id="displayMessage" class="text-2xl sm:text-4xl font-extrabold leading-relaxed text-white whitespace-pre-wrap break-words"></p>
+
+      <!-- Playful Hint -->
+      <p id="playfulHint" class="hidden text-sm font-medium hint-text min-h-[1.5rem] transition-all"></p>
+
+      <!-- Interactive Yes / No Arena -->
+      <div id="buttonsArena" class="flex flex-wrap items-center justify-center gap-5 pt-2 min-h-[120px]">
+        <button
+          id="yesBtn"
+          type="button"
+          class="btn-yes text-slate-950 font-black rounded-2xl px-9 py-4 text-lg shadow-xl cursor-pointer select-none"
+        >
+          بله
+        </button>
+
+        <button
+          id="noBtn"
+          type="button"
+          class="btn-no rounded-2xl border border-white/20 bg-white/10 hover:bg-white/15 text-slate-200 font-bold px-8 py-4 text-lg cursor-pointer select-none"
+        >
+          خیر
+        </button>
+      </div>
+    </div>
+
+    <!-- Celebration Card (After clicking Yes) -->
+    <div id="celebrateCard" class="hidden glass rounded-3xl p-10 sm:p-14 text-center space-y-6 pop-in border border-white/20">
+      <div class="inline-flex items-center justify-center w-20 h-20 rounded-full shadow-2xl" style="background: var(--btn-grad); box-shadow: 0 0 50px var(--btn-glow);">
+        <i data-lucide="sparkles" class="w-10 h-10 text-slate-950"></i>
+      </div>
+      <h2 id="displayCelebrate" class="text-3xl sm:text-5xl font-black shimmer-text leading-snug"></h2>
+      <p id="celebrateSub" class="text-sm text-slate-300 hidden"></p>
+      <div class="pt-3 flex flex-wrap items-center justify-center gap-3">
+        <button
+          id="moreSparklesBtn"
+          type="button"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl btn-yes text-slate-950 font-bold text-sm cursor-pointer"
+        >
+          <i data-lucide="party-popper" class="w-4 h-4"></i>
+          <span>اکلیل بیشتر ✨</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Back button during creator preview -->
+    <div id="previewControls" class="hidden mt-5 flex justify-center">
+      <button
+        id="backToCreatorBtn"
+        type="button"
+        class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-slate-300 transition-colors cursor-pointer"
+      >
+        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+        <span>بازگشت به ویرایشگر</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- Subtle corner button on hosted recipient links to create a new message -->
+  <button
+    id="createOwnBtn"
+    type="button"
+    class="hidden fixed bottom-4 start-4 z-30 w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 border border-white/10 text-slate-400 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
+    title="ساخت پیام جدید"
+    aria-label="ساخت پیام جدید"
+  >
+    <i data-lucide="plus" class="w-4 h-4"></i>
+  </button>
+
+  <!-- Hosting Help Modal -->
+  <div id="helpModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="glass rounded-3xl max-w-md w-full p-6 space-y-4 pop-in">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-extrabold text-white">چطور لینک روی گوشی بقیه باز بشه؟</h2>
+        <button id="closeHelpBtn" type="button" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer" aria-label="بستن">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <ol class="space-y-3 text-sm text-slate-300 leading-relaxed list-decimal list-inside">
+        <li>این فایل را با نام <code class="px-1.5 py-0.5 rounded bg-white/10 text-cyan-300 font-mono text-xs">index.html</code> دانلود کن و داخل یک پوشه بگذار.</li>
+        <li>وارد سایت رایگان <a href="https://app.netlify.com/drop" target="_blank" rel="noopener noreferrer" class="text-cyan-300 underline">Netlify Drop</a> شو و پوشه را روی صفحه بکش و رها کن.</li>
+        <li>آدرس واقعی که سایت می‌دهد را باز کن و لینک اختصاصی را از همان‌جا بساز تا روی گوشی هر کسی کامل باز شود.</li>
+      </ol>
+      <button id="closeHelpBtn2" type="button" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-sm font-bold text-white transition-colors cursor-pointer">متوجه شدم</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 inset-x-4 sm:inset-x-auto sm:end-6 z-50 px-4 py-3 rounded-xl bg-slate-900/95 border border-cyan-400/40 text-sm text-white shadow-2xl flex items-center gap-2.5 max-w-xs mx-auto sm:mx-0">
+    <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0" style="color: var(--accent);"></i>
+    <span id="toastText"></span>
+  </div>
+
+  <script>
+    const PLAYFUL_HINTS = [
+      "مطمئنی؟ دوباره فکر کن 😉",
+      "انگار دستت اشتباهی خورد رو خیر!",
+      "دکمه بله خیلی قشنگ‌تر و بزرگ‌تره ها ✨",
+      "جواب خیر توی سیستم ثبت نمیشه 😅",
+      "هرچی بزنی خیر، کوچیک‌تر میشه!",
+      "دیگه وقتشه بله رو بزنی، نه؟ 💖",
+      "فقط یه کلیک تا اکلیلی شدن کل صفحه مونده!"
+    ];
+
+    const THEME_CONFETTI = {
+      galaxy: ["#22d3ee", "#f472b6", "#fde047", "#a78bfa", "#ffffff"],
+      rose: ["#fb7185", "#f472b6", "#fde68a", "#fdba74", "#ffffff"],
+      gold: ["#fbbf24", "#fde047", "#f59e0b", "#fef9c3", "#ffffff"]
+    };
+
+    let selectedTheme = "galaxy";
+    let noClicks = 0;
+    let currentPayload = null;
+    let toastTimer = null;
+    let glitterAnimId = null;
+    let glitterParticles = [];
+
+    function applyTheme(theme) {
+      const valid = ["galaxy", "rose", "gold"].includes(theme) ? theme : "galaxy";
+      selectedTheme = valid;
+      document.body.setAttribute("data-theme", valid);
+      document.querySelectorAll(".theme-btn").forEach((btn) => {
+        btn.classList.toggle("theme-pill-active", btn.dataset.themeChoice === valid);
+      });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toastText").textContent = msg;
+      toast.classList.remove("hidden");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add("hidden"), 2600);
+    }
+
+    // Unicode-safe Base64URL encode/decode for Persian & Emoji
+    function encodePayload(obj) {
+      const bytes = new TextEncoder().encode(JSON.stringify(obj));
+      let bin = "";
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function decodePayload(str) {
+      const pad = str.length % 4 === 0 ? "" : "=".repeat(4 - (str.length % 4));
+      const b64 = str.replace(/-/g, "+").replace(/_/g, "/") + pad;
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    }
+
+    function stopSparkles() {
+      if (glitterAnimId) {
+        cancelAnimationFrame(glitterAnimId);
+        glitterAnimId = null;
+      }
+      document.getElementById("sparkleCanvas").classList.add("hidden");
+      glitterParticles = [];
+    }
+
+    function startSparkles() {
+      const canvas = document.getElementById("sparkleCanvas");
+      const ctx = canvas.getContext("2d");
+      canvas.classList.remove("hidden");
+
+      const resize = () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      };
+      resize();
+      window.addEventListener("resize", resize);
+
+      const colors = THEME_CONFETTI[selectedTheme] || THEME_CONFETTI.galaxy;
+      glitterParticles = [];
+      const count = Math.min(200, Math.floor((window.innerWidth * window.innerHeight) / 6000));
+
+      for (let i = 0; i < count; i++) {
+        glitterParticles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: 1.5 + Math.random() * 4.2,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.03 + Math.random() * 0.06,
+          vy: 0.35 + Math.random() * 1.45,
+          vx: (Math.random() - 0.5) * 0.75,
+          star: Math.random() > 0.3
+        });
+      }
+
+      function drawStar(cx, cy, outerR, color, alpha) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.shadowColor = color;
+        ctx.shadowBlur = 14;
+        ctx.beginPath();
+        for (let i = 0; i < 4; i++) {
+          const angle = (i * Math.PI) / 2;
+          ctx.lineTo(Math.cos(angle) * outerR, Math.sin(angle) * outerR);
+          ctx.lineTo(Math.cos(angle + Math.PI / 4) * (outerR * 0.28), Math.sin(angle + Math.PI / 4) * (outerR * 0.28));
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function tick() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const p of glitterParticles) {
+          p.phase += p.speed;
+          p.y += p.vy;
+          p.x += p.vx;
+          if (p.y > canvas.height + 12) {
+            p.y = -10;
+            p.x = Math.random() * canvas.width;
+          }
+          if (p.x > canvas.width + 12) p.x = -10;
+          if (p.x < -12) p.x = canvas.width + 10;
+
+          const alpha = 0.22 + 0.78 * Math.abs(Math.sin(p.phase));
+          if (p.star) {
+            drawStar(p.x, p.y, p.r * (0.7 + 0.75 * alpha), p.color, alpha);
+          } else {
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.fillStyle = p.color;
+            ctx.shadowColor = p.color;
+            ctx.shadowBlur = 10;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r * 0.6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+        }
+        glitterAnimId = requestAnimationFrame(tick);
+      }
+
+      if (glitterAnimId) cancelAnimationFrame(glitterAnimId);
+      tick();
+    }
+
+    function fireConfettiBurst() {
+      if (typeof confetti !== "function") return;
+      const colors = THEME_CONFETTI[selectedTheme] || THEME_CONFETTI.galaxy;
+      confetti({ particleCount: 120, spread: 88, origin: { y: 0.56 }, colors });
+      setTimeout(() => {
+        confetti({ particleCount: 75, angle: 60, spread: 68, origin: { x: 0, y: 0.65 }, colors });
+        confetti({ particleCount: 75, angle: 120, spread: 68, origin: { x: 1, y: 0.65 }, colors });
+      }, 240);
+      setTimeout(() => {
+        confetti({ particleCount: 60, spread: 100, origin: { y: 0.35 }, colors });
+      }, 520);
+    }
+
+    function openRecipientMode(payload, fromCreator) {
+      currentPayload = payload;
+      noClicks = 0;
+      applyTheme(payload.t || "galaxy");
+
+      document.getElementById("creatorView").classList.add("hidden");
+      document.getElementById("recipientView").classList.remove("hidden");
+      document.getElementById("questionCard").classList.remove("hidden");
+      document.getElementById("celebrateCard").classList.add("hidden");
+      document.getElementById("previewControls").classList.toggle("hidden", !fromCreator);
+      document.getElementById("createOwnBtn").classList.toggle("hidden", fromCreator);
+
+      document.getElementById("displayMessage").textContent = payload.m || "";
+      document.getElementById("displayCelebrate").textContent = payload.c || "یوهوو! بهترین انتخاب دنیا ✨";
+
+      const senderWrap = document.getElementById("senderBadgeWrap");
+      const senderEl = document.getElementById("displaySender");
+      const celebSub = document.getElementById("celebrateSub");
+      if (payload.f && payload.f.trim()) {
+        senderWrap.classList.remove("hidden");
+        senderWrap.classList.add("flex");
+        senderEl.textContent = `از طرف ${payload.f.trim()}`;
+        celebSub.classList.remove("hidden");
+        celebSub.textContent = `پیام از طرف ${payload.f.trim()}`;
+      } else {
+        senderWrap.classList.add("hidden");
+        senderWrap.classList.remove("flex");
+        celebSub.classList.add("hidden");
+      }
+
+      const yesBtn = document.getElementById("yesBtn");
+      const noBtn = document.getElementById("noBtn");
+      const hint = document.getElementById("playfulHint");
+
+      yesBtn.textContent = payload.y || "بله";
+      noBtn.textContent = payload.n || "خیر";
+
+      yesBtn.style.transform = "scale(1)";
+      yesBtn.style.boxShadow = "";
+      noBtn.style.transform = "translate(0px, 0px) scale(1)";
+      noBtn.style.opacity = "1";
+
+      hint.classList.add("hidden");
+      hint.textContent = "";
+      stopSparkles();
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function openCreatorMode() {
+      stopSparkles();
+      document.getElementById("recipientView").classList.add("hidden");
+      document.getElementById("createOwnBtn").classList.add("hidden");
+      document.getElementById("creatorView").classList.remove("hidden");
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // Theme buttons
+    document.querySelectorAll(".theme-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyTheme(btn.dataset.themeChoice));
+    });
+
+    // Help Modal
+    const helpModal = document.getElementById("helpModal");
+    document.getElementById("openHelpBtn").addEventListener("click", () => helpModal.classList.remove("hidden"));
+    document.getElementById("closeHelpBtn").addEventListener("click", () => helpModal.classList.add("hidden"));
+    document.getElementById("closeHelpBtn2").addEventListener("click", () => helpModal.classList.add("hidden"));
+    helpModal.addEventListener("click", (e) => {
+      if (e.target === helpModal) helpModal.classList.add("hidden");
+    });
+
+    // Character counter & Presets
+    const messageInput = document.getElementById("messageText");
+    const charCount = document.getElementById("charCount");
+    messageInput.addEventListener("input", () => {
+      charCount.textContent = `${messageInput.value.length} / 400`;
+    });
+
+    document.querySelectorAll(".preset-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        messageInput.value = btn.dataset.text;
+        charCount.textContent = `${messageInput.value.length} / 400`;
+        messageInput.focus();
+      });
+    });
+
+    // Build Link
+    document.getElementById("builderForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = messageInput.value.trim();
+      if (!text) {
+        showToast("لطفاً اول متن پیام رو بنویس!");
+        messageInput.focus();
+        return;
+      }
+
+      const payload = {
+        m: text,
+        y: document.getElementById("yesLabel").value.trim() || "بله",
+        n: document.getElementById("noLabel").value.trim() || "خیر",
+        c: document.getElementById("celebrateText").value.trim() || "یوهوو! بهترین انتخاب دنیا ✨",
+        f: document.getElementById("senderName").value.trim(),
+        t: selectedTheme,
+        d: document.getElementById("dodgeToggle").checked ? 1 : 0
+      };
+      currentPayload = payload;
+
+      const encoded = encodePayload(payload);
+      const base = window.location.href.split("#")[0].split("?")[0];
+      const url = `${base}#m=${encoded}`;
+
+      document.getElementById("generatedUrl").value = url;
+      document.getElementById("whatsappShareBtn").href = `https://wa.me/?text=${encodeURIComponent("یه پیام برات دارم ✨\n" + url)}`;
+      document.getElementById("telegramShareBtn").href = `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent("یه پیام برات دارم ✨")}`;
+      document.getElementById("linkResult").classList.remove("hidden");
+      showToast("لینک اختصاصی ساخته شد ✨");
+    });
+
+    // Copy Link
+    document.getElementById("copyLinkBtn").addEventListener("click", async () => {
+      const input = document.getElementById("generatedUrl");
+      if (!input.value) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(input.value);
+        } else {
+          input.select();
+          document.execCommand("copy");
+        }
+      } catch (_) {
+        input.select();
+        document.execCommand("copy");
+      }
+      showToast("لینک کپی شد!");
+    });
+
+    document.getElementById("previewAsRecipientBtn").addEventListener("click", () => {
+      if (currentPayload) openRecipientMode(currentPayload, true);
+    });
+
+    document.getElementById("backToCreatorBtn").addEventListener("click", openCreatorMode);
+    document.getElementById("createOwnBtn").addEventListener("click", () => {
+      try {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      } catch (_) {}
+      openCreatorMode();
+    });
+
+    // Recipient No / Yes interactions
+    document.getElementById("noBtn").addEventListener("click", () => {
+      noClicks += 1;
+      const noBtn = document.getElementById("noBtn");
+      const yesBtn = document.getElementById("yesBtn");
+      const hint = document.getElementById("playfulHint");
+
+      const noScale = Math.max(0.24, 1 - noClicks * 0.14);
+      const noOpacity = Math.max(0.28, 1 - noClicks * 0.11);
+
+      let tx = 0;
+      let ty = 0;
+      if (currentPayload && currentPayload.d === 1) {
+        tx = (Math.random() - 0.5) * 90;
+        ty = (Math.random() - 0.5) * 44;
+      }
+
+      noBtn.style.transform = `translate(${tx.toFixed(0)}px, ${ty.toFixed(0)}px) scale(${noScale.toFixed(2)})`;
+      noBtn.style.opacity = noOpacity.toFixed(2);
+
+      noBtn.classList.remove("shake-no");
+      void noBtn.offsetWidth;
+      noBtn.classList.add("shake-no");
+
+      const yesScale = Math.min(2.2, 1 + noClicks * 0.18);
+      yesBtn.style.transform = `scale(${yesScale.toFixed(2)})`;
+      yesBtn.style.boxShadow = `0 0 ${22 + noClicks * 8}px var(--btn-glow)`;
+
+      hint.classList.remove("hidden");
+      hint.textContent = PLAYFUL_HINTS[(noClicks - 1) % PLAYFUL_HINTS.length];
+    });
+
+    document.getElementById("yesBtn").addEventListener("click", () => {
+      document.getElementById("questionCard").classList.add("hidden");
+      document.getElementById("celebrateCard").classList.remove("hidden");
+      startSparkles();
+      fireConfettiBurst();
+      if (window.lucide) lucide.createIcons();
+    });
+
+    document.getElementById("moreSparklesBtn").addEventListener("click", fireConfettiBurst);
+
+    // Boot from #m= or ?m=
+    function initFromUrl() {
+      const hash = window.location.hash || "";
+      const params = new URLSearchParams(window.location.search || "");
+      const raw = hash.startsWith("#m=") ? hash.slice(3) : (params.get("m") || "");
+      if (raw) {
+        try {
+          const decoded = decodePayload(raw);
+          if (decoded && decoded.m) {
+            openRecipientMode(decoded, false);
+            return;
+          }
+        } catch (_) {}
+      }
+      openCreatorMode();
+    }
+
+    window.addEventListener("hashchange", initFromUrl);
+    initFromUrl();
+  </script>
+</body>
+</html>
